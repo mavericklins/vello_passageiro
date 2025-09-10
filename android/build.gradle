@@ -1,0 +1,2 @@
+// android/build.gradle (root) — AGP 8+: tudo centralizado no settings.gradle
+tasks.register("clean", Delete) { delete rootProject.buildDir }

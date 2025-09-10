@@ -1,0 +1,109 @@
+# Configuração do projeto Vello Passageiro Premium
+name: vello_passageiro
+# Descrição do aplicativo: aplicativo premium com recursos avançados de segurança para passageiros
+description: "Aplicativo Vello Passageiro com recursos premium de segurança"
+# Não publicar no pub.dev - aplicativo proprietário
+publish_to: 'none'
+# Versão atual do aplicativo (version+build)
+version: 1.0.0+1
+
+# Configuração do ambiente Flutter - versão mínima do SDK
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+# Dependências principais do aplicativo
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Firebase - Backend como serviço para autenticação, banco de dados e analytics
+  firebase_remote_config: ^5.1.3   # Remote Config - variáveis dinâmicas do Firebase
+  firebase_core: ^3.8.0               # Core do Firebase - necessário para inicialização
+  firebase_auth: ^5.3.3               # Autenticação de usuários
+  cloud_firestore: ^5.5.0             # Banco de dados NoSQL em tempo real
+  firebase_messaging: ^15.1.5         # Push notifications
+  firebase_crashlytics: ^4.1.8        # Relatórios de crash automáticos
+  firebase_analytics: ^11.3.8         # Analytics de uso do app
+  firebase_storage: ^12.3.4           # ✅ ADICIONADO - Para upload de arquivos (fotos, documentos)
+  firebase_performance: ^0.10.0+8     # ✅ ADICIONADO - Para analytics de performance e monitoramento
+  
+  # UI e Animações - Componentes visuais e experiência do usuário
+  cupertino_icons: ^1.0.2             # Ícones iOS-style
+  flutter_svg: ^2.0.10+1              # Suporte para arquivos SVG vetoriais
+  lottie: ^3.1.2                      # Animações Lottie (JSON animations)
+  shimmer: ^3.0.0                     # Efeito shimmer para loading states
+  
+  # Charts e Gráficos - Para dashboard e visualização de dados
+  fl_chart: ^0.69.0                   # ✅ ADICIONADO - Para dashboard analytics e gráficos interativos
+  
+  # Estado e Navegação - Gerenciamento de estado e roteamento
+  provider: ^6.1.2                    # State management baseado em InheritedWidget
+  go_router: ^14.6.2                  # Roteamento declarativo moderno
+  
+  # Mapas e Localização - Funcionalidades geográficas e GPS
+  flutter_map: ^7.0.2                 # Mapas OpenStreetMap/customizáveis
+  latlong2: ^0.9.1                    # Trabalhar com coordenadas latitude/longitude
+  google_maps_flutter: ^2.9.0         # Google Maps nativo
+  geolocator: ^13.0.1                 # Obter localização GPS do dispositivo
+  geocoding: ^3.0.0                   # Converter endereços em coordenadas e vice-versa
+  location: ^7.0.0                    # Serviços de localização mais avançados
+  
+  # Recursos de Voz - Assistente de voz e acessibilidade
+  speech_to_text: ^7.0.0              # Conversão de fala para texto
+  flutter_tts: ^4.1.0                 # Text-to-speech (leitura de texto)
+  
+  # Permissões - Controle de permissões do sistema operacional
+  permission_handler: ^11.3.1         # Gerenciar permissões (localização, câmera, microfone, etc.)
+  
+  # Device Info - Informações sobre o dispositivo para analytics
+  device_info_plus: ^10.1.2           # ✅ ADICIONADO - Para analytics de dispositivo e debugging
+  package_info_plus: ^8.0.2           # ✅ ADICIONADO - Para info da aplicação (versão, build, etc.)
+  
+  # Utilitários - Funções auxiliares diversas
+  url_launcher: ^6.3.1                # Abrir URLs, telefones, emails externos
+  share_plus: ^10.1.2                 # Compartilhamento nativo (WhatsApp, email, etc.)
+  path_provider: ^2.1.4               # Obter caminhos de diretórios do sistema
+  shared_preferences: ^2.3.2          # Armazenamento local key-value simples
+  
+  # Network - Comunicação com APIs e serviços externos
+  http: ^1.2.2                        # Cliente HTTP básico
+  dio: ^5.7.0                         # Cliente HTTP avançado com interceptors
+  
+  # Formatação e Validação - Máscaras e validações de entrada
+  intl: ^0.19.0                       # Internacionalização e formatação de data/número
+  mask_text_input_formatter: ^2.9.0   # Máscaras para campos de texto (CPF, telefone, etc.)
+  
+  # Imagens e Câmera - Captura e processamento de imagens
+  image_picker: ^1.1.2                # Seleção de imagens da câmera/galeria
+  cached_network_image: ^3.4.1        # Cache automático de imagens da internet
+  
+  # Notificações - Push notifications locais
+  flutter_local_notifications: ^18.0.1 # Notificações locais (lembretes, alertas)
+  
+  # Segurança e Criptografia - Proteção de dados sensíveis
+  crypto: ^3.0.5                      # Funções criptográficas (hash, encrypt)
+  flutter_secure_storage: ^9.2.2      # Armazenamento seguro (keychain/keystore)
+  
+  # Utils - Utilitários diversos
+  uuid: ^4.5.1                        # Geração de identificadores únicos
+  
+  # AI Assistant - OpenAI Integration
+  dart_openai: ^5.1.0                 # OpenAI API client for Flutter
+
+# Dependências de desenvolvimento - apenas para desenvolvimento/testes
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  # Linting rules para qualidade de código
+  flutter_lints: ^5.0.0               # Regras de lint recomendadas
+
+# Configuração do Flutter
+flutter:
+  # Usar Material Design nativo
+  uses-material-design: true
+
+  # Assets do aplicativo - arquivos estáticos
+  assets:
+    # Diretório contendo imagens, ícones, animações Lottie, etc.
+    # Debug: Se assets não carregarem, verificar se o caminho está correto
+    - assets/

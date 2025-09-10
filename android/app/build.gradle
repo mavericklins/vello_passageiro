@@ -1,0 +1,83 @@
+plugins {
+    id "com.android.application"
+    id "org.jetbrains.kotlin.android"
+    id "dev.flutter.flutter-gradle-plugin"
+    id "com.google.gms.google-services"
+}
+
+android {
+    namespace "com.vello.passageiro"
+    compileSdk flutter.compileSdkVersion
+
+    defaultConfig {
+        applicationId "com.vello.passageiro"
+        minSdk flutter.minSdkVersion
+        targetSdkVersion 34
+        versionCode 1
+        versionName "1.0"
+        multiDexEnabled true
+    }
+
+    // Exigido pelo speech_to_text conforme log
+    ndkVersion "27.0.12077973"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17.toString()
+    }
+
+    buildTypes {
+        release { signingConfig signingConfigs.debug }
+        debug { }
+    }
+}
+
+flutter { source "../.." }
+
+dependencies {
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4"
+
+    implementation "androidx.core:core-ktx:1.13.1"
+    implementation "androidx.appcompat:appcompat:1.7.0"
+    implementation "com.google.android.material:material:1.12.0"
+
+    implementation "androidx.multidex:multidex:2.0.1"
+
+    implementation platform("com.google.firebase:firebase-bom:32.7.0")
+    implementation "com.google.firebase:firebase-messaging"
+}
+
+/*
+ * Mirror do APK de debug para o caminho padrão do Flutter.
+ * Não altera tasks; só copia o artefato no final.
+ * Cobre assembleDebug e packageDebug (AGP 8.x) e splits por ABI.
+ */
+afterEvaluate {
+    def mirrorApk = { ->
+        def srcDir = file("$buildDir/outputs/apk/debug")
+        if (!srcDir.exists()) return
+
+        def apks = fileTree(srcDir).matching { include("**/*.apk") }.files.toList()
+        if (apks.isEmpty()) return
+
+        apks.sort { -it.lastModified() } // mais recente primeiro
+        def target = file("$rootDir/../build/app/outputs/flutter-apk")
+        target.mkdirs()
+
+        copy {
+            from apks.first()
+            into target
+            rename { "app-debug.apk" } // nome que o flutter run procura
+        }
+        logger.lifecycle("Mirrored APK -> ${target}/app-debug.apk")
+    }
+
+    tasks.matching { it.name.equalsIgnoreCase("assembleDebug") || it.name.equalsIgnoreCase("packageDebug") }.all { t ->
+        t.doLast { mirrorApk() }
+    }
+}

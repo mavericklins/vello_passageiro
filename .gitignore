@@ -1,0 +1,39 @@
+# --- Flutter / Dart ---
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.melos_tool/
+.pub-cache/
+.merged_manifest/
+.ios/
+.macos/
+linux/
+windows/
+web/
+coverage/
+!.vscode/settings.json
+
+# Artefatos de build Flutter/Android
+/build/
+android/.gradle/
+android/.cxx/
+android/local.properties
+android/app/build/
+android/app/release/
+android/app/intermediates/
+android/app/outputs/
+
+# Firebase / Segredos
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+**/*.keystore
+**/*.jks
+**/*.pem
+**/*.p12
+
+# Variáveis de ambiente
+.env
+.env.*
+*.env
+*.env.*
